@@ -1,0 +1,79 @@
+<h2>Formulario de Usuario</h2>
+
+<form [formGroup]="usuarioForm" (ngSubmit)="onSubmit()" novalidate>
+
+  <label>Nombre completo:</label><br>
+  <input type="text" formControlName="nombre_completo">
+  <div *ngIf="enviado && f.nombre_completo.errors">
+    <small *ngIf="f.nombre_completo.errors.required">Campo obligatorio</small>
+    <small *ngIf="f.nombre_completo.errors.minlength">Debe tener al menos 3 caracteres</small>
+  </div>
+  <br>
+
+  <label>Cédula:</label><br>
+  <input type="text" formControlName="cedula">
+  <div *ngIf="enviado && f.cedula.errors">
+    <small *ngIf="f.cedula.errors.required">Campo obligatorio</small>
+    <small *ngIf="f.cedula.errors.pattern">Solo números válidos</small>
+  </div>
+  <br>
+
+  <label>Fecha de nacimiento:</label><br>
+  <input type="date" formControlName="fecha_nacimiento">
+  <div *ngIf="enviado && f.fecha_nacimiento.errors">
+    <small>Campo obligatorio</small>
+  </div>
+  <br>
+
+  <label>Correo electrónico:</label><br>
+  <input type="email" formControlName="correo">
+  <div *ngIf="enviado && f.correo.errors">
+    <small *ngIf="f.correo.errors.required">Campo obligatorio</small>
+    <small *ngIf="f.correo.errors.email">Correo inválido</small>
+  </div>
+  <br>
+
+  <label>País:</label><br>
+  <select formControlName="pais">
+    <option value="">Seleccione un país</option>
+    <option *ngFor="let p of paises" [value]="p">{{p}}</option>
+  </select>
+  <div *ngIf="enviado && f.pais.errors">
+    <small>Campo obligatorio</small>
+  </div>
+  <br>
+
+  <label>Sexo:</label><br>
+  <label><input type="radio" value="Masculino" formControlName="sexo"> Masculino</label>
+  <label><input type="radio" value="Femenino" formControlName="sexo"> Femenino</label>
+  <label><input type="radio" value="Otro" formControlName="sexo"> Otro</label>
+  <div *ngIf="enviado && f.sexo.errors">
+    <small>Debe seleccionar una opción</small>
+  </div>
+  <br>
+
+  <label>Biografía:</label><br>
+  <textarea rows="5" cols="40" formControlName="biografia"></textarea>
+  <div *ngIf="enviado && f.biografia.errors">
+    <small *ngIf="f.biografia.errors.required">Campo obligatorio</small>
+    <small *ngIf="f.biografia.errors.minlength">Mínimo 10 caracteres</small>
+    <small *ngIf="f.biografia.errors.maxlength">Máximo 200 caracteres</small>
+  </div>
+  <br>
+
+  <label><input type="checkbox" formControlName="terminos_aceptados"> Acepto términos y condiciones</label>
+  <div *ngIf="enviado && f.terminos_aceptados.errors">
+    <small>Debe aceptar los términos</small>
+  </div>
+  <br><br>
+  
+  
+  <label>Verificación humana:</label><br>
+  <strong>{{ captchaPregunta }}</strong><br>
+  <input type="number" formControlName="captcha" placeholder="Responde aquí">
+  <div *ngIf="enviado && f.captcha.errors">
+    <small>Debe responder el captcha</small>
+  </div>
+
+  <button type="submit">Enviar</button>
+</form>
